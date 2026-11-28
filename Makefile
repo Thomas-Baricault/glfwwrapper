@@ -1,44 +1,13 @@
-NAME		?=	glfwwrapper
-VERSION		?=	1.0.0
-ENV			?=	
-
-
-PACKAGES	=	GLEW				\
-				glfw3				\
-				OpenGL				\
-				tbaricault_images	\
-				tbaricault_math
-
-TARGETS		=	GLEW::GLEW			\
-				glfw				\
-				OpenGL::GL			\
-				tbaricault::images	\
-				tbaricault::math
-
-SRC			=	Clipboard	\
-				Cursor		\
-				events		\
-				Keyboard	\
-				Monitor		\
-				Runtime		\
-				Time		\
-				Window
+ENV	?=	
 
 
 all: build
 
 configure:
-	@cmake							\
-		-B build 					\
-		-DNAME="$(NAME)"			\
-		-DVERSION="$(VERSION)"		\
-		-DENV="$(ENV)"				\
-		-DPACKAGES="$(PACKAGES)"	\
-		-DTARGETS="$(TARGETS)"		\
-		-DSRC="$(SRC)"
+	@cmake -S . -B build -DENV="$(ENV)"
 
 build: configure
-	@cmake --build build
+	@cmake --build build --parallel
 
 clean:
 	@rm -dfr build
