@@ -154,15 +154,15 @@ namespace tbaricault::glfwwrapper
         result.reserve(count);
         for (int i = 0; i < count; i++)
         {
-            result.push_back({
-                {
+            result.push_back(VideoMode{
+                .size = {
                     modes[i].width,
                     modes[i].height
                 },
-                modes[i].redBits,
-                modes[i].greenBits,
-                modes[i].blueBits,
-                modes[i].refreshRate
+                .redBits = modes[i].redBits,
+                .greenBits = modes[i].greenBits,
+                .blueBits = modes[i].blueBits,
+                .refreshRate = modes[i].refreshRate
             });
         }
         return result;

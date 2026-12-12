@@ -700,13 +700,13 @@ namespace tbaricault::glfwwrapper
 
     void Window::_moveCallback(GLFWwindow* handle, int x, int y)
     {
-        static_cast<Window*>(glfwGetWindowUserPointer(handle))->_handleMove({x, y});
+        static_cast<Window*>(glfwGetWindowUserPointer(handle))->_handleMove(tbaricault::math::Vector2(x, y));
         return;
     }
 
     void Window::_resizeCallback(GLFWwindow* handle, int width, int height)
     {
-        static_cast<Window*>(glfwGetWindowUserPointer(handle))->_handleResize({width, height});
+        static_cast<Window*>(glfwGetWindowUserPointer(handle))->_handleResize(tbaricault::math::Vector2(width, height));
         return;
     }
 
@@ -726,13 +726,13 @@ namespace tbaricault::glfwwrapper
     {
         glfwMakeContextCurrent(handle);
         glViewport(0, 0, width, height);
-        static_cast<Window*>(glfwGetWindowUserPointer(handle))->_handleFramebufferResize({width, height});
+        static_cast<Window*>(glfwGetWindowUserPointer(handle))->_handleFramebufferResize(tbaricault::math::Vector2(width, height));
         return;
     }
 
     void Window::_contentScaleCallback(GLFWwindow* handle, float x, float y)
     {
-        static_cast<Window*>(glfwGetWindowUserPointer(handle))->_handleContentScale({x, y});
+        static_cast<Window*>(glfwGetWindowUserPointer(handle))->_handleContentScale(tbaricault::math::Vector2(x, y));
         return;
     }
 
@@ -771,13 +771,13 @@ namespace tbaricault::glfwwrapper
 
     void Window::_scrollCallback(GLFWwindow* handle, double x, double y)
     {
-        static_cast<Window*>(glfwGetWindowUserPointer(handle))->_handleScroll({x, y});
+        static_cast<Window*>(glfwGetWindowUserPointer(handle))->_handleScroll(tbaricault::math::Vector2(x, y));
         return;
     }
 
     void Window::_cursorMoveCallback(GLFWwindow* handle, double x, double y)
     {
-        static_cast<Window*>(glfwGetWindowUserPointer(handle))->_handleCursorMove({x, y});
+        static_cast<Window*>(glfwGetWindowUserPointer(handle))->_handleCursorMove(tbaricault::math::Vector2(x, y));
         return;
     }
 
