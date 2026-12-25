@@ -9,7 +9,7 @@ set(PACKAGES
     tbaricault_math
 )
 
-set(TARGETS
+set(DEPENDENCIES
     GLEW::GLEW
     glfw
     OpenGL::GL
